@@ -1,0 +1,72 @@
+{% include 'head.html' %}
+
+<style>
+  .gradient-custom {
+  /* fallback for old browsers */
+    background: rgb(255,55,0);
+
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: -webkit-linear-gradient(to right, rgba(255, 55, 0, 0.75) 0%, rgba(255, 132, 0, 0.7483368347338936) 35%, rgba(255, 222, 0, 0.75) 100%);
+
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    background: linear-gradient(to right, rgba(255, 55, 0, 0.75) 0%, rgba(255, 132, 0, 0.7483368347338936) 35%, rgba(255, 222, 0, 0.75) 100%);
+
+
+}
+</style>
+
+<section class="vh-100 gradient-custom">
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+        <div class="card bg-dark text-white" style="border-radius: 1rem; margin-bottom: 30px;">
+          <div class="card-body p-5 text-center">
+
+            <div class="mb-md-5 mt-md-4 pb-5">
+
+              <h2 class="fw-bold mb-2 text-uppercase">Edit a Product</h2>
+              <p class="text-white-50 mb-5">Edit the details of {{ product.name }}.</p>
+            <form method="post">
+              <div class="form-outline form-white mb-4">
+                <input type="text" id="typeNameX" class="form-control form-control-lg" value="{{ product.name }}" name="name"/>
+                <label class="form-label" for="typeNameX">Name</label>
+              </div>
+                <div class="form-outline form-white mb-4">
+                <input type="text" id="typePriceX" class="form-control form-control-lg" value="{{ product.price }}" name="price"/>
+                <label class="form-label" for="typePriceX">Price</label>
+              </div>
+
+                <div class="form-outline form-white mb-4">
+                <textarea id="typeDescriptionX" autocomplete="on" class="form-control form-control-lg" name="description">{{ product.description }}</textarea>
+                <label class="form-label" for="typeDescriptionX">Description</label>
+              </div>
+
+                <div class="form-outline form-white mb-4">
+
+                <select id="typeStatusX" name="status">
+                  <option value="In Stock">In Stock</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                  <option value="Sale">Sale</option>
+
+                </select>
+                <label class="form-label" for="typeStatusX">Choose a Status</label>
+              </div>
+
+                 <div class="form-outline form-white mb-4">
+                     <input id="typeRatingX" class="form-control form-control-lg" value="{{ product.rating }}" name="rating"/>
+                <label class="form-label" for="typeRatingX">Rating</label>
+              </div>
+
+              <button class="btn btn-outline-light btn-lg px-5" type="submit">Submit</button>
+
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% include 'foot.html' %}

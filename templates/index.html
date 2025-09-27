@@ -1,0 +1,106 @@
+{% include 'head.html' %}
+
+<style>
+  .top-banner {
+    /* fallback for old browsers */
+    background: rgb(255, 55, 0);
+
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: -webkit-linear-gradient(to right, rgba(255, 55, 0, 0.75) 0%, rgba(255, 132, 0, 0.7483368347338936) 35%, rgba(255, 222, 0, 0.75) 100%);
+
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    background: linear-gradient(to right, rgba(255, 55, 0, 0.75) 0%, rgba(255, 132, 0, 0.7483368347338936) 35%, rgba(255, 222, 0, 0.75) 100%);
+
+  }
+</style>
+
+<!-- Header-->
+<header class="py-5 top-banner">
+  <div class="container px-4 px-lg-5 my-5">
+    <div class="text-center text-white">
+      {% if current_user.is_authenticated %}
+      <h1 class="display-4 fw-bolder text-dark">Welcome, {{ current_user.name }}</h1>
+      {% else %}
+      <h1 class="display-4 fw-bolder text-dark">Hello</h1>
+      {% endif %}
+      <p class="display-4 text-dark">What would you like to purchase today?</p>
+
+    </div>
+  </div>
+</header>
+<!-- Section-->
+<section class="py-5">
+  <div class="container px-4 px-lg-5 mt-5">
+    <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+      {% if current_user.id == 1 %}
+      <a href="{{ url_for('add_product') }}">
+           <div class="col mb-5">
+        <div class="card h-100">
+          <i class="bi bi-plus-square-fill card-img-top text-center text-dark" style="font-size: 150px;"></i>
+          <!-- Product details-->
+          <div class="card-body p-4">
+            <div class="text-center">
+              <!-- Product name-->
+              <h3 class="fw-bolder text-dark">Add a Product</h3>
+            </div>
+          </div>
+          <!-- Product actions-->
+          <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+          </div>
+        </div>
+      </div>
+      </a>
+      {% endif %}
+      {% for product in products %}
+      <div class="col mb-5">
+        <div class="card h-100">
+          <!-- Sale badge-->
+          {% if product.status == 'Sale' %}
+          <div class="badge bg-danger text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sale!</div>
+          {% elif product.status == 'In Stock' %}
+          <div class="badge bg-success text-white position-absolute" style="top: 0.5rem; right: 0.5rem">In Stock</div>
+          {% elif product.status == 'Out of Stock' %}
+          <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Out of Stock</div>
+          {% endif %}
+          <!-- Product image-->
+          <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="..." />
+          <!-- Product details-->
+          <div class="card-body p-4">
+            <div class="text-center">
+              <!-- Product name-->
+              <h5 class="fw-bolder">{{ product.name }}</h5>
+              <div class="d-flex justify-content-center small text-warning mb-2">
+                {% for n in range(product.rating) %}
+                 <div class="bi-star-fill"></div>
+                {% endfor %}
+              </div>
+              <!-- Product price-->
+              {% if product.status == 'Sale' %}
+              <span class="text-muted text-decoration-line-through">${{ product.price + 8.00 }}</span>
+              {% endif %}
+              ${{ product.price }}
+            </div>
+          </div>
+          <!-- Product actions-->
+          <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+            <div class="text-center">
+              {% if current_user.id == 1 %}
+              <a class="btn btn-outline-success mt-auto" href="{{ url_for('edit_product', id=product.id) }}"><i class="bi bi-pen-fill"></i></a>
+              {% else %}
+              <a class="btn btn-outline-dark mt-auto" href="{{ url_for('view_product', id=product.id) }}">View Item</a>
+              {% endif %}
+              {% if current_user.id == 1 %}
+              <a class="btn btn-outline-danger mt-auto" href="{{ url_for('delete_product', id=product.id) }}"><i class="bi bi-trash-fill"></i></a>
+              {% endif %}
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- Footer-->
+{% include 'foot.html' %}

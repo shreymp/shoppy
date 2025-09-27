@@ -1,0 +1,64 @@
+{% include 'head.html' %}
+
+<section class="py-5">
+  <div class="container px-4 px-lg-5 mt-5">
+    <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+       {% for key, value in cart.items() %}
+      <div class="col mb-5">
+        <div class="card h-100">
+          <!-- Sale badge-->
+          {% if value[0].status == 'Sale' %}
+          <div class="badge bg-danger text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sale!</div>
+          {% elif value[0].status == 'In Stock' %}
+          <div class="badge bg-success text-white position-absolute" style="top: 0.5rem; right: 0.5rem">In Stock</div>
+          {% elif value[0].status == 'Out of Stock' %}
+          <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Out of Stock</div>
+          {% endif %}
+          <!-- Product image-->
+          <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" />
+          <!-- Product details-->
+          <div class="card-body p-4">
+            <div class="text-center">
+              <!-- Product name-->
+              <h5 class="fw-bolder">{{ value[0].name }}</h5>
+              <!-- Product price-->
+              {% if value[0].status != 'Out of Stock' %}
+                {% if value[0].status == 'Sale' %}
+                <span class="text-muted text-decoration-line-through">${{ value[0].price|float * value[1]|int + 8.00 }}</span>
+              {% endif %}
+              ${{ value[0].price|float * value[1]|int }}
+              {% endif %}
+              <p>Qty: {{ value[1] }}</p>
+              <div class="text-center">
+              <a class="btn btn-danger" href="{{ url_for('remove_from_cart', key=key) }}"><i class="bi bi-trash"></i></a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if cart_len > 0 %}
+<div class="text-center">
+  {% if current_user.is_authenticated %}
+  <a class="btn btn-lg btn-warning" href="{{url_for('checkout')}}">Checkout!</a>
+  {% else %}
+  <a class="btn btn-lg btn-warning" href="{{url_for('login', for_checkout=True)}}">Checkout!</a>
+  {% endif %}
+</div>
+  {% else %}
+  <div class="text-center">
+  <h1>Hmm... Seems like you haven't added anything to your cart.</h1>
+  <h1> Click this button to access the products page.</h1>
+    <a class="btn btn-lg btn-warning" href="{{ url_for('shoppy_home') }}">Products Page</a>
+</div>
+{% endif %}
+
+</section>
+{% include 'foot.html' %}
+
+
